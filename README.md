@@ -20,12 +20,14 @@
 </div>
 
 > [!IMPORTANT]
-> ### 🚀 Done-For-You B2B AI Workflow Implementation — $2,500 Fixed Scope (14-Day SLA)
-> Want a production multi-agent workflow engineered and integrated into your company's live stack without spending months building glue code?
+> ### 💼 Want this implemented for your team? Fixed-scope $2,500 setup
+> Done-for-you B2B AI workflow implementation (14-day SLA). Want a production multi-agent workflow engineered and integrated into your company's live stack without spending months building glue code?
 >
 > **Includes:** Full workflow audit · Custom multi-agent architecture (Cowork Pro / AI Workflow Builder stack) · End-to-end production integration · **14-day delivery SLA** · **30 days post-launch support**.
 >
 > 👉 **[View Full Scope & Book Your $2,500 Fixed-Scope Implementation on slashmantools.us →](https://slashmantools.us/b2b-ai-implementation?utm_source=github&utm_medium=readme&utm_campaign=ai-workflow-builder)**
+>
+> 📖 How the 5-day build works, step by step: **[How to Wire an AI Workflow Builder Into a Small Team's Ops in 5 Days](https://slashmantools.us/blog/wire-ai-workflow-builder-small-team-ops-5-days/?utm_source=github&utm_medium=readme&utm_campaign=ai-workflow-builder)**
 
 ---
 
