@@ -1,0 +1,87 @@
+{
+  "id": "b2b-lead-triage",
+  "name": "B2B Inbound Lead & Support Triage",
+  "nodes": [
+    {
+      "id": "input.collect",
+      "type": "input",
+      "name": "Collect inbound webhook & CRM context",
+      "config": {
+        "sources": [
+          "inbound-webhook-payload.json",
+          "crm-account-context.json"
+        ]
+      },
+      "dependsOn": []
+    },
+    {
+      "id": "agent.goal",
+      "type": "agent",
+      "name": "Score fit and draft prioritized follow-up",
+      "config": {
+        "objective": "Classify every inbound B2B inquiry by intent and urgency, score fit, and draft a tailored response ready for account review",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "temperature": 0.2
+      },
+      "dependsOn": [
+        "input.collect"
+      ]
+    },
+    {
+      "id": "tool.constraints",
+      "type": "tool",
+      "name": "Enforce PII & human-in-the-loop guardrails",
+      "config": {
+        "constraints": [
+          "Never send external emails automatically",
+          "Mask PII before logging"
+        ]
+      },
+      "dependsOn": [
+        "agent.goal"
+      ]
+    },
+    {
+      "id": "branch.edgeCases",
+      "type": "branch",
+      "name": "Route missing domains & malformed payloads",
+      "config": {
+        "cases": [
+          "Missing company domain routes to manual enrichment queue",
+          "Malformed payload routes to dead-letter log"
+        ]
+      },
+      "dependsOn": [
+        "tool.constraints"
+      ]
+    },
+    {
+      "id": "tool.validation",
+      "type": "tool",
+      "name": "Verify routing owner & priority tier",
+      "config": {
+        "criteria": [
+          "Every inquiry receives a priority tier and routing owner"
+        ]
+      },
+      "dependsOn": [
+        "branch.edgeCases"
+      ]
+    },
+    {
+      "id": "output.deliver",
+      "type": "output",
+      "name": "Emit triaged brief & escalation alert",
+      "config": {
+        "targets": [
+          "triaged-lead-brief.json",
+          "slack-escalation-alert.json"
+        ]
+      },
+      "dependsOn": [
+        "tool.validation"
+      ]
+    }
+  ]
+}

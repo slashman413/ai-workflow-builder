@@ -13,6 +13,7 @@
     "node": ">=22.5.0"
   },
   "scripts": {
+    "demo": "node examples/run-workflow-demo.mjs",
     "dev": "npm run dev --workspace=server & npm run dev --workspace=web",
     "dev:server": "npm run dev --workspace=server",
     "dev:web": "npm run dev --workspace=web",
